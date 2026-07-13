@@ -1,0 +1,6 @@
+{
+  "name": "Cipher-Core",
+  "description": "An ultra-fast intelligent voice assistant featuring a beautiful 3D plasma canvas, lip-synced responses, ElevenLabs/OpenRouter/Groq model settings, encrypted offline sync, and a remote desktop companion.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
