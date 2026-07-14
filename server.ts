@@ -555,15 +555,8 @@ wss.on("connection", (ws, request) => {
           });
         }
       } else if (type === 'companion') {
-        // Companion sending execution results back to the browser
-        if (parsed.event === 'command_result') {
-          broadcastToType(companionKey, 'browser', {
-            event: 'command_result',
-            commandId: parsed.commandId,
-            status: parsed.status,
-            result: parsed.result
-          });
-        }
+        // Forward companion event payloads directly to matching browser clients
+        broadcastToType(companionKey, 'browser', parsed);
       }
     } catch (e) {
       console.error("[WS] Error parsing message:", e);

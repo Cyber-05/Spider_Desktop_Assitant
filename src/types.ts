@@ -1,6 +1,6 @@
 export interface DesktopCommand {
   id: string;
-  action: 'open_chrome' | 'search_web' | 'search_youtube' | 'media_play_pause' | 'change_volume' | 'scroll' | 'play_song' | 'open_sysmon' | 'open_notes' | 'open_files' | 'create_note';
+  action: 'open_chrome' | 'search_web' | 'search_youtube' | 'media_play_pause' | 'change_volume' | 'scroll' | 'play_song' | 'open_sysmon' | 'open_notes' | 'open_files' | 'create_note' | 'open_excel' | 'excel_edit_cell' | 'excel_generate_mock_data' | 'open_word' | 'word_edit_document' | 'word_generate_template' | 'open_slides' | 'slides_edit' | 'slides_generate' | 'open_outlook' | 'outlook_send_email' | 'outlook_add_event' | 'open_crm' | 'crm_add_lead' | 'open_mobile_link' | 'mobile_connect' | 'mobile_send_sms' | 'mobile_trigger_app' | 'mobile_open_app' | 'mobile_scroll' | 'mobile_keyevent' | 'mobile_type_text' | 'mobile_tap' | 'mobile_vibrate';
   params: Record<string, any>;
   status: 'pending' | 'sent' | 'success' | 'failed';
   timestamp: string;

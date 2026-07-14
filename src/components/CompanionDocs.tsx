@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, Check, Terminal, ExternalLink, ShieldCheck, Cpu } from 'lucide-react';
+import { Copy, Check, Terminal, ExternalLink, ShieldCheck, Cpu, HelpCircle, ChevronDown, ChevronUp, AlertTriangle } from 'lucide-react';
 
 interface CompanionDocsProps {
   companionKey: string;
@@ -8,6 +8,7 @@ interface CompanionDocsProps {
 
 export default function CompanionDocs({ companionKey, connectedDevices }: CompanionDocsProps) {
   const [copied, setCopied] = useState(false);
+  const [showAdbGuide, setShowAdbGuide] = useState(false);
 
   const pythonScript = `import os
 import sys
@@ -38,6 +39,33 @@ install_dependencies()
 
 import websocket
 import pyautogui
+import threading
+
+def check_adb_devices():
+    try:
+        res = subprocess.run(["adb", "devices"], capture_output=True, text=True)
+        lines = res.stdout.strip().split("\\n")[1:]
+        devices = []
+        for line in lines:
+            if line.strip():
+                parts = line.split()
+                if len(parts) >= 2:
+                    devices.append({"id": parts[0], "status": parts[1]})
+        return devices
+    except Exception:
+        return []
+
+def send_adb_status(ws):
+    devices = check_adb_devices()
+    payload = {
+        "event": "adb_status",
+        "devices": devices,
+        "connected": len(devices) > 0
+    }
+    try:
+        ws.send(json.dumps(payload))
+    except Exception:
+        pass
 
 # Get platform
 IS_MAC = sys.platform == "darwin"
@@ -130,6 +158,126 @@ def on_message(ws, message):
                     pyautogui.press('enter')
                     result_str = f"Loaded Spotify query for: '{song}'"
                     
+                elif action == "open_mobile_link":
+                    result_str = "Opened Mobile Link screen"
+                    
+                elif action == "mobile_connect":
+                    ip = params.get("ip", "").strip()
+                    if ip == "disconnect" or ip == "disconnecting":
+                        print("[*] Disconnecting active ADB links...")
+                        subprocess.run(["adb", "disconnect"])
+                        result_str = "Disconnected all active ADB remote and local links."
+                    elif not ip:
+                        devices = check_adb_devices()
+                        if devices:
+                            result_str = f"ADB auto-paired: Active local device '{devices[0]['id']}' is already coupled."
+                        else:
+                            result_str = "No local ADB devices detected. Please plug in a phone or specify a Wireless IP."
+                            status = "failed"
+                    else:
+                        print(f"[*] Dispatching Wireless ADB pairing connection to IP: {ip}...")
+                        subprocess.run(["adb", "disconnect"])
+                        res = subprocess.run(["adb", "connect", f"{ip}:5555"], capture_output=True, text=True)
+                        result_str = f"ADB remote connection: {res.stdout.strip() if res.stdout else 'Connected'}"
+                    
+                elif action == "mobile_send_sms":
+                    target = params.get("target") or params.get("to") or "Sarah Jenkins"
+                    body = params.get("body") or params.get("message") or "Cipher automated transmission"
+                    print(f"[*] Remotely dispatching SMS to target: {target}")
+                    cmd = ["adb", "shell", "am", "start", "-a", "android.intent.action.SENDTO", "-d", f"sms:{target}", "--es", "sms_body", body, "--ez", "exit_on_sent", "true"]
+                    subprocess.run(cmd)
+                    time.sleep(1.5)
+                    # Keyboard events via ADB shell input
+                    subprocess.run(["adb", "shell", "input", "keyevent", "22"]) # Right
+                    subprocess.run(["adb", "shell", "input", "keyevent", "66"]) # Enter / Send
+                    result_str = f"Dispatched SMS body to {target} via connected ADB handset"
+                    
+                elif action == "mobile_trigger_app" or action == "mobile_open_app":
+                    app_name = (params.get("appName") or params.get("app") or "home").lower()
+                    print(f"[*] Triggering target mobile package layout: {app_name}")
+                    packages = {
+                        "youtube": "com.google.android.youtube",
+                        "chrome": "com.android.chrome",
+                        "whatsapp": "com.whatsapp",
+                        "instagram": "com.instagram.android",
+                        "maps": "com.google.android.apps.maps",
+                        "spotify": "com.spotify.music"
+                    }
+                    if app_name == "settings":
+                        subprocess.run(["adb", "shell", "am", "start", "-a", "android.settings.SETTINGS"])
+                        result_str = "Remotely loaded Settings configuration window"
+                    elif app_name == "camera":
+                        subprocess.run(["adb", "shell", "am", "start", "-a", "android.media.action.IMAGE_CAPTURE"])
+                        result_str = "Remotely initialized Camera sensor viewfinder"
+                    elif app_name == "maps" or app_name == "gps":
+                        subprocess.run(["adb", "shell", "am", "start", "-a", "android.intent.action.VIEW", "geo:37.7749,-122.4194"])
+                        result_str = "Remotely loaded GPS coordinates on active viewport"
+                    elif app_name == "sms" or app_name == "messages":
+                        subprocess.run(["adb", "shell", "am", "start", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.APP_MESSAGING"])
+                        result_str = "Remotely displayed active SMS thread list"
+                    elif app_name in packages:
+                        pkg = packages[app_name]
+                        subprocess.run(["adb", "shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"])
+                        result_str = f"Launched {app_name.capitalize()} app on physical phone"
+                    else:
+                        # Fallback direct package launch or monkey
+                        subprocess.run(["adb", "shell", "monkey", "-p", app_name, "-c", "android.intent.category.LAUNCHER", "1"])
+                        result_str = f"Dispatched monkey intent launch parameter for {app_name}"
+
+                elif action == "mobile_scroll":
+                    direction = params.get("direction", "down").lower()
+                    amount = int(params.get("amount", 1))
+                    print(f"[*] Executing mobile scroll gesture: {direction} (times={amount})")
+                    for _ in range(amount):
+                        if direction == "down":
+                            subprocess.run(["adb", "shell", "input", "swipe", "500", "1400", "500", "500", "300"])
+                        elif direction == "up":
+                            subprocess.run(["adb", "shell", "input", "swipe", "500", "500", "500", "1400", "300"])
+                        elif direction == "left":
+                            subprocess.run(["adb", "shell", "input", "swipe", "200", "1000", "800", "1000", "300"])
+                        elif direction == "right":
+                            subprocess.run(["adb", "shell", "input", "swipe", "800", "1000", "200", "1000", "300"])
+                        time.sleep(0.4)
+                    result_str = f"Scrolled physical handset screen {direction} {amount} time(s)"
+
+                elif action == "mobile_keyevent":
+                    key = str(params.get("key", "home")).lower()
+                    key_codes = {
+                        "back": "4",
+                        "home": "3",
+                        "recents": "187",
+                        "app_switch": "187",
+                        "power": "26",
+                        "volume_up": "24",
+                        "volume_down": "25",
+                        "enter": "66"
+                    }
+                    code = key_codes.get(key, key)
+                    print(f"[*] Dispatching hardware keyevent: {key} (code={code})")
+                    subprocess.run(["adb", "shell", "input", "keyevent", code])
+                    result_str = f"Transmitted hardware button click event: {key.upper()}"
+
+                elif action == "mobile_type_text":
+                    text = params.get("text", "")
+                    print(f"[*] Remotely typing text: {text}")
+                    # ADB space character escape is '%s'
+                    escaped_text = text.replace(" ", "%s")
+                    subprocess.run(["adb", "shell", "input", "text", escaped_text])
+                    result_str = f"Injected typed keystroke buffer successfully"
+
+                elif action == "mobile_tap":
+                    x = params.get("x", 500)
+                    y = params.get("y", 1000)
+                    print(f"[*] Remotely tapping screen coordinates: {x}, {y}")
+                    subprocess.run(["adb", "shell", "input", "tap", str(x), str(y)])
+                    result_str = f"Simulated finger tap gesture at coordinates: {x}, {y}"
+
+                elif action == "mobile_vibrate":
+                    duration = int(params.get("duration", 350))
+                    print(f"[*] Remotely pulsing physical haptic motor: {duration}ms")
+                    subprocess.run(["adb", "shell", "cmd", "vibrator", "vibrate", str(duration)])
+                    result_str = f"Triggered physical device haptic vibration pattern for {duration}ms"
+                    
                 else:
                     status = "failed"
                     result_str = f"Command action '{action}' is unrecognised by core companion"
@@ -148,6 +296,8 @@ def on_message(ws, message):
             }
             ws.send(json.dumps(response_payload))
             print(f"[+] Reported result: {result_str}")
+            # Immediately refresh ADB status after executing an ADB command
+            send_adb_status(ws)
             
     except Exception as e:
         print(f"[-] Error parsing WebSocket payload: {e}")
@@ -163,6 +313,17 @@ def on_close(ws, close_status_code, close_msg):
 def on_open(ws):
     print("[+] Successfully paired with Voice Assistant Hub!")
     print("[+] Waiting for assistant instructions...")
+    send_adb_status(ws)
+    # Start polling thread
+    def poll_adb_status():
+        while True:
+            try:
+                time.sleep(5)
+                send_adb_status(ws)
+            except Exception:
+                break
+    t = threading.Thread(target=poll_adb_status, daemon=True)
+    t.start()
 
 def connect_ws():
     ws_url = f"{SERVER_URL}/live?type=companion&companionKey={COMPANION_KEY}&platform={sys.platform}"
@@ -274,6 +435,70 @@ if __name__ == "__main__":
       <div className="mt-4 flex items-center justify-between text-[11px] text-slate-400 font-mono">
         <span>SECURITY PAIRING KEY:</span>
         <code className="bg-indigo-950/40 border border-indigo-500/20 px-2 py-0.5 rounded text-indigo-400 font-semibold">{companionKey}</code>
+      </div>
+
+      {/* Real Phone ADB Wireless Debugging Guide */}
+      <div className="mt-6 border border-slate-800/80 rounded-xl overflow-hidden bg-slate-950/40">
+        <button
+          onClick={() => setShowAdbGuide(!showAdbGuide)}
+          className="w-full px-4 py-3 bg-slate-900/60 hover:bg-slate-900/80 flex items-center justify-between text-slate-200 transition-colors text-xs font-mono font-bold cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-teal-400" />
+            REAL PHONE ADB CONNECTIVITY GUIDE
+          </span>
+          {showAdbGuide ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+        </button>
+
+        {showAdbGuide && (
+          <div className="p-4 border-t border-slate-800 text-slate-300 space-y-4 font-sans text-xs text-left leading-relaxed bg-slate-950/80">
+            <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg p-3 flex items-start gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <div>
+                <h5 className="font-bold text-rose-300 text-[11px] uppercase tracking-wider font-mono">Solving "Connection Refused"</h5>
+                <p className="text-[11px] text-rose-300/80 mt-1">
+                  This error happens because your phone is not yet listening for wireless ADB connections on that network port. Follow one of the methods below to activate the listener.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h5 className="font-bold text-slate-200 font-mono text-[11px] uppercase tracking-wider text-teal-400">Method A: Wireless Debugging (No Cable, Android 11+)</h5>
+              <ol className="list-decimal list-inside space-y-1.5 pl-1 text-[11px] text-slate-300">
+                <li>Make sure your phone and PC are on the <span className="text-slate-100 font-medium">exact same Wi-Fi network</span>.</li>
+                <li>On your phone, go to <span className="text-slate-100 font-medium">Settings</span> &gt; <span className="text-slate-100 font-medium">Developer Options</span>.</li>
+                <li>Find and enable <span className="text-slate-100 font-medium">Wireless Debugging</span>.</li>
+                <li>Tap directly on the <span className="text-teal-400 font-medium font-mono">"Wireless Debugging"</span> text to open its configuration.</li>
+                <li>Look for the <span className="text-slate-100 font-medium">"IP address &amp; Port"</span> field (e.g. <code className="bg-slate-900 px-1 py-0.5 rounded text-teal-300 font-mono">192.168.1.188:39845</code>). <br />
+                  <span className="text-slate-400 text-[10px] mt-0.5 block">⚠️ Notice the port number! It is randomly generated and NOT <code className="bg-slate-900 px-1 rounded text-teal-300">5555</code>.</span>
+                </li>
+                <li>In your PC terminal, run using that specific port:
+                  <pre className="mt-1 bg-slate-900 p-2 rounded text-teal-400 font-mono text-[10px] overflow-x-auto select-all">adb connect &lt;YOUR_PHONE_IP&gt;:&lt;SPECIFIC_PORT&gt;</pre>
+                  <span className="text-slate-400 text-[10px] mt-0.5 block">e.g. <code className="bg-slate-900 px-1 py-0.5 rounded text-teal-300 font-mono">adb connect 192.168.1.188:39845</code></span>
+                </li>
+              </ol>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-slate-800/60">
+              <h5 className="font-bold text-slate-200 font-mono text-[11px] uppercase tracking-wider text-teal-400">Method B: Classic USB Handshake (Any Android version)</h5>
+              <ol className="list-decimal list-inside space-y-1.5 pl-1 text-[11px] text-slate-300">
+                <li>Plug your physical phone into your PC via a <span className="text-slate-100 font-medium">USB cable</span>.</li>
+                <li>Ensure <span className="text-slate-100 font-medium">USB Debugging</span> is enabled in your developer options.</li>
+                <li>Open your command prompt on your PC and run:
+                  <pre className="mt-1 bg-slate-900 p-2 rounded text-teal-400 font-mono text-[10px] overflow-x-auto">adb devices</pre>
+                  <span className="text-slate-400 text-[10px] mt-0.5 block">*(Make sure your device is listed. If unauthorized, authorize it on your phone screen)*</span>
+                </li>
+                <li>Activate TCP/IP listener mode by typing:
+                  <pre className="mt-1 bg-slate-900 p-2 rounded text-teal-400 font-mono text-[10px] overflow-x-auto">adb tcpip 5555</pre>
+                </li>
+                <li><span className="text-rose-400 font-medium">Unplug the USB cable</span> from your PC/phone!</li>
+                <li>Connect wirelessly over Wi-Fi now:
+                  <pre className="mt-1 bg-slate-900 p-2 rounded text-teal-400 font-mono text-[10px] overflow-x-auto select-all">adb connect &lt;YOUR_PHONE_IP&gt;:5555</pre>
+                </li>
+              </ol>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
