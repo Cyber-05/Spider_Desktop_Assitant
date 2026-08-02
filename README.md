@@ -1,9 +1,4 @@
 # 🤖 Cipher Voice Assistant
-
-<p align="center">
-  <img src="assets/logo.png" width="180" alt="Cipher Voice Assistant">
-</p>
-
 <p align="center">
   <b>Your Intelligent AI Desktop Companion</b>
 </p>
