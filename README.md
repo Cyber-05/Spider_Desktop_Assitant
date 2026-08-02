@@ -1,177 +1,73 @@
-# 🤖 Cipher Voice Assistant
-<p align="center">
-  <b>Your Intelligent AI Desktop Companion</b>
-</p>
+# 🎙️ Cipher Voice Assistant
 
-<p align="center">
+An early-stage AI voice assistant project built with Python to explore voice interaction, speech recognition, desktop automation, and intelligent assistant development.
 
-AI • Voice Commands • Desktop Automation • Computer Vision • Multi-LLM • Memory • Productivity
-
-</p>
+> ⚠️ This project is currently under active development and serves as a learning and experimental platform. New features and improvements are continuously being added.
 
 ---
 
-## 📖 Overview
+## 📌 About
 
-Cipher Voice Assistant is an AI-powered desktop assistant designed to provide a natural, intelligent, and interactive computing experience.
+Cipher Voice Assistant is an experimental desktop voice assistant designed to learn and implement the core technologies behind modern AI assistants.
 
-Instead of executing simple voice commands, Cipher understands natural language, performs complex desktop automation, controls applications, manages files, browses the web, remembers conversations, and assists with coding and productivity.
+The project focuses on understanding how voice assistants work by integrating speech recognition, text-to-speech, AI responses, and basic desktop automation into a single application.
 
-It combines speech recognition, AI reasoning, computer vision, automation, and modern UI into one assistant.
+Rather than being a finished product, this repository documents the development journey and future evolution of the assistant.
 
 ---
 
-# ✨ Features
+## ✨ Current Features
 
-### 🎙️ Voice Interaction
-
-- Natural conversations
+- Voice input using microphone
 - Speech-to-Text
-- Text-to-Speech
-- Wake word support
-- Interrupt speaking anytime
+- Text-to-Speech responses
+- Basic command processing
+- Simple desktop automation
+- Modular Python project structure
+
+> Features may vary depending on the current development branch.
 
 ---
 
-### 🧠 AI Intelligence
+## 🚧 Planned Features
 
-- Multi-LLM Support
-- Local AI Models
-- Cloud AI Models
-- Smart routing
-- Context awareness
-- Long-term memory
-
----
-
-### 💻 Desktop Automation
-
-- Open applications
-- Close applications
-- Launch websites
-- Control Windows
-- Keyboard automation
-- Mouse automation
+- Natural language conversations
+- AI-powered responses
+- Multi-LLM support
+- Memory system
+- Computer vision
 - File management
+- Browser automation
+- Application control
+- Smart command routing
+- Cross-platform support
+- Modern graphical interface
 
 ---
 
-### 🌐 Browser Control
-
-- Google Search
-- YouTube Control
-- Play Music
-- Play Videos
-- Open Tabs
-- Close Tabs
-- Scroll
-- Intelligent browsing
-
----
-
-### 👁️ Computer Vision
-
-- Webcam Support
-- Hand Gesture Recognition
-- Object Detection
-- Face Detection
-- OCR
-- Image Understanding
-
----
-
-### 📁 File Management
-
-- Create Files
-- Rename Files
-- Delete Files
-- Move Files
-- Organize Folders
-- Search Documents
-
----
-
-### 📄 Office Automation
-
-- Microsoft Word
-- Excel
-- PowerPoint
-- PDF Automation
-- Notes
-- Reports
-
----
-
-### 🧠 Memory System
-
-- Remember conversations
-- Save preferences
-- Recall information
-- Persistent memory
-
----
-
-### ⚡ Productivity
-
-- Calendar
-- Reminders
-- Timers
-- Weather
-- News
-- Calculations
-- Unit Conversion
-
----
-
-### 👨‍💻 Developer Tools
-
-- Code Generation
-- Debugging
-- Terminal Commands
-- Git Integration
-- VS Code Support
-
----
-
-## 🛠 Technology Stack
+## 🛠️ Technologies
 
 - Python
-- PySide6
-- OpenCV
-- MediaPipe
-- Selenium
-- Edge TTS
-- SpeechRecognition
-- Ollama
-- OpenRouter
-- Gemini
-- OpenAI Compatible APIs
+- Speech Recognition
+- Text-to-Speech
 - PyAutoGUI
+- OpenCV (planned)
+- Selenium (planned)
+- AI APIs (planned)
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Status
 
-```
-Cipher_Voice_Assistant/
+Current Status:
 
-├── assets/
-├── ui/
-├── agents/
-├── memory/
-├── automation/
-├── vision/
-├── speech/
-├── llm/
-├── utils/
-├── config/
-├── main.py
-└── requirements.txt
-```
+🟡 Early Development
+
+This project is actively being developed. Expect frequent changes, experimental features, and code refactoring.
 
 ---
 
-## 🚀 Installation
+## 🚀 Getting Started
 
 ```bash
 git clone https://github.com/Cyber-05/Cipher_Voice-Assistant.git
@@ -185,69 +81,18 @@ python main.py
 
 ---
 
-## 🎯 Example Commands
-
-- Open Chrome
-- Search AI News
-- Play music on YouTube
-- Open Visual Studio Code
-- Shutdown computer
-- Create Excel sheet
-- Summarize this PDF
-- Remember my name
-- What's on my desktop?
-- Explain this code
-
----
-
-## 🔒 Privacy
-
-Cipher Voice Assistant is designed with privacy in mind.
-
-- Local processing where possible
-- User-controlled memory
-- Secure configuration
-- No unnecessary data collection
-
----
-
-## 📈 Roadmap
-
-- Mobile Companion
-- Plugin Marketplace
-- Offline AI Mode
-- Better Vision Models
-- Workflow Automation
-- Multi-Agent Architecture
-- Smart Home Integration
-- Cross-Platform Support
-
----
-
 ## 🤝 Contributing
 
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit changes
-4. Push your branch
-5. Open a Pull Request
-
----
-
-## ⭐ Support
-
-If you like this project, please consider giving it a ⭐ on GitHub.
+Suggestions, bug reports, and pull requests are welcome.
 
 ---
 
 ## 📜 License
 
-MIT License
+This project is open source. See the LICENSE file for more information.
 
 ---
 
-# 🚀 Future Vision 
+## ⭐ Support
 
-Cipher Voice Assistant aims to become a complete AI operating companion capable of understanding natural language, automating desktop tasks, interacting intelligently with applications, and assisting users across work, learning, and daily productivity.
+If you find this project interesting, consider giving it a ⭐ on GitHub to support its development.
