@@ -1,0 +1,62 @@
+# ==========================================
+# Cipher Voice Assistant - Requirements
+# ==========================================
+
+# AI Providers
+google-generativeai>=0.8.5
+ollama>=0.6.0
+openai>=1.108.0
+
+# Environment Variables
+python-dotenv>=1.1.1
+
+# HTTP Requests
+requests>=2.32.5
+httpx>=0.28.1
+
+# Voice Recognition
+SpeechRecognition>=3.14.3
+PyAudio>=0.2.14
+
+# Text-to-Speech
+pyttsx3>=2.99
+
+# Audio Processing
+sounddevice>=0.5.2
+soundfile>=0.13.1
+numpy>=2.3.2
+
+# Desktop Automation
+pyautogui>=0.9.54
+keyboard>=0.13.5
+mouse>=0.7.1
+psutil>=7.0.0
+
+# Clipboard
+pyperclip>=1.9.0
+
+# Image Processing
+Pillow>=11.3.0
+
+# Computer Vision (Optional)
+opencv-python>=4.12.0.88
+
+# OCR (Optional)
+pytesseract>=0.3.13
+
+# Browser Automation
+selenium>=4.35.0
+webdriver-manager>=4.0.2
+
+# Web Framework (Optional API)
+fastapi>=0.116.1
+uvicorn>=0.35.0
+
+# Configuration Validation
+pydantic>=2.11.7
+
+# Logging
+rich>=14.1.0
+
+# Progress Bars
+tqdm>=4.67.1
