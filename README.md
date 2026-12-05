@@ -1,172 +1,147 @@
-# 🕷️ CIPHER — AI VOICE ASSISTANT
+# 🕷️ SPIDER — INTELLIGENT AI VOICE ASSISTANT
 
-\<p align="center">
-&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=650&lines=WAKE+UP%2C+CIPHER.;YOUR+VOICE.+YOUR+COMMAND.;INTELLIGENCE+IN+EVERY+INTERACTION](https://readme-typing-svg.demolab.com?font=Orbitron\&weight=700\&size=28\&duration=3000\&pause=1000\&color=00F7FF\&center=true\&vCenter=true\&width=650\&lines=WAKE+UP%2C+CIPHER.;YOUR+VOICE.+YOUR+COMMAND.;INTELLIGENCE+IN+EVERY+INTERACTION)." alt="Typing SVG" />
-\</p>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=32&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=700&lines=MEET+SPIDER+AI;BEYOND+VOICE+ASSISTANCE;SIX+INTELLIGENT+AI+AGENTS;ONE+UNIFIED+INTELLIGENCE" />
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/PROJECT-EARLY%20DEVELOPMENT-yellow?style=for-the-badge](https://img.shields.io/badge/PROJECT-EARLY%20DEVELOPMENT-yellow?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/AI-VOICE%20ASSISTANT-00F7FF?style=for-the-badge](https://img.shields.io/badge/AI-VOICE%20ASSISTANT-00F7FF?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/PLATFORM-DESKTOP-black?style=for-the-badge&logo=windows](https://img.shields.io/badge/PLATFORM-DESKTOP-black?style=for-the-badge\&logo=windows)" />
-\</p>
+<p align="center">
+  <b>Intelligent AI Voice Assistant Software Platform for PC</b>
+</p>
 
-\<p align="center">
-&#x20; \<i>An experimental AI-powered desktop voice assistant built with Python.\</i>
-\</p>
-
----
-
-## 🕸️ ABOUT THE PROJECT
-
-**CIPHER** is an early-stage AI voice assistant project designed to explore the technology behind intelligent voice-controlled desktop assistants.
-
-The goal is to develop an assistant that can listen, understand, respond, and eventually interact with the computer through natural language commands.
-
-Built using Python, Cipher combines speech recognition, text-to-speech, command processing, and basic desktop automation into a modular experimental platform.
-
-> "Beyond commands. Beyond automation. Towards intelligence."
-
-\<p align="center">
-&#x20; \<img src="[https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif](https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif)" width="75%" alt="Digital technology animation" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/PROJECT-SPIDER-00F7FF?style=for-the-badge&logo=probot&logoColor=black" />
+  <img src="https://img.shields.io/badge/DOMAIN-ARTIFICIAL%20INTELLIGENCE-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/TYPE-VOICE%20ASSISTANT-black?style=for-the-badge" />
+</p>
 
 ---
 
-## ⚡ CURRENT FEATURES
+## 📌 PROJECT OVERVIEW
 
-| Feature                 | Description                        | Status |
-| ----------------------- | ---------------------------------- | ------ |
-| 🎙️ Voice Input         | Captures voice through microphone  | ✅      |
-| 🗣️ Speech Recognition  | Converts speech into text          | ✅      |
-| 🔊 Text-to-Speech       | Provides spoken responses          | ✅      |
-| ⚙️ Command Processing   | Processes basic voice commands     | ✅      |
-| 🖥️ Desktop Automation  | Performs basic desktop actions     | ✅      |
-| 🧩 Modular Architecture | Organized Python project structure | ✅      |
+**SPIDER** is an intelligent AI voice assistant software platform developed to bring multiple AI capabilities together into one unified system.
 
----
+Designed as an advanced desktop assistant, SPIDER focuses on intelligent information analysis, task automation, voice-based interaction, and coordinated AI-powered operations.
 
-## 🚀 FUTURE ROADMAP
+The platform incorporates **six specialized AI agent roles**, each designed around a different area of functionality, creating a multi-role assistant experience.
 
-Cipher is being developed with the vision of becoming a more intelligent desktop assistant.
+From intelligent assistance and information processing to interface design and device interaction, SPIDER explores the possibilities of building a unified AI ecosystem.
 
-- [ ] 🧠 Natural Language Conversations
-- [ ] 🤖 AI-Powered Responses
-- [ ] 🔄 Multi-LLM Integration
-- [ ] 💾 Persistent Memory System
-- [ ] 👁️ Computer Vision
-- [ ] 📂 Intelligent File Management
-- [ ] 🌐 Browser Automation
-- [ ] 🖥️ Advanced Application Control
-- [ ] ⚡ Smart Command Routing
-- [ ] 🌍 Cross-Platform Compatibility
-- [ ] 🎨 Modern Graphical User Interface
+> "One platform. Six intelligent agents. Limitless possibilities."
 
 ---
 
-## 🛠️ TECHNOLOGY STACK
+## 🌐 LIVE PROJECT SHOWCASE
 
-\<p align="center">
-&#x20; \<img src="[https://skillicons.dev/icons?i=python,opencv,selenium,git,github,vscode](https://skillicons.dev/icons?i=python,opencv,selenium,git,github,vscode)" alt="Technology stack" />
-\</p>
+<p align="center">
+  <a href="https://benevolent-parfait-c90457.netlify.app/">
+    <img src="https://img.shields.io/badge/🚀_LAUNCH-SPIDER_AI-00F7FF?style=for-the-badge&labelColor=080808" alt="Launch SPIDER AI" />
+  </a>
+</p>
 
-| Technology         | Purpose                         |
-| ------------------ | ------------------------------- |
-| Python             | Core development language       |
-| Speech Recognition | Voice input processing          |
-| Text-to-Speech     | Voice responses                 |
-| PyAutoGUI          | Desktop automation              |
-| OpenCV             | Computer vision (planned)       |
-| Selenium           | Browser automation (planned)    |
-| AI APIs            | Intelligent responses (planned) |
+<p align="center">
+  **Explore the SPIDER AI Web Interface**
+  <br/>
+  <a href="https://benevolent-parfait-c90457.netlify.app/">
+    https://benevolent-parfait-c90457.netlify.app/
+  </a>
+</p>
+---
+
+## 🤖 THE SIX INTELLIGENT AI AGENTS
+
+SPIDER is designed around six specialized AI roles, bringing different capabilities into a unified assistant environment.
+
+### 01. 🌐 WEB ARCHITECT
+- Website and web interface assistance.
+- Web-related information processing.
+- Digital platform interaction and development support.
+
+### 02. 🧠 AGI ASSISTANT
+- Intelligent conversational assistance.
+- Information analysis and reasoning support.
+- AI-powered task assistance.
+
+### 03. 📊 POWER BI
+- Data analysis and visualization assistance.
+- Structured information processing.
+- Analytical reporting support.
+
+### 04. 🎨 UI/UX DESIGNER
+- User interface design assistance.
+- User experience improvement.
+- Creative interface concepts and layouts.
+
+### 05. 📱 MOBILE CONTROLLER
+- Mobile-device interaction concepts.
+- Device control and automation assistance.
+- Cross-device interaction.
+
+### 06. 🎓 TEACHING ASSISTANT
+- Educational assistance.
+- Concept explanations and learning support.
+- Knowledge-based guidance.
 
 ---
 
-## 📂 PROJECT STRUCTURE
+## ⚡ CORE CAPABILITIES
 
-```text
-Cipher_Voice-Assistant/
-│
-├── main.py
-├── requirements.txt
-├── README.md
-│
-├── modules/
-│   ├── speech_recognition
-│   ├── text_to_speech
-│   └── command_processing
-│
-└── assets/
-    └── images/
-```
-
-*Illustrative structure; actual directories may differ as development progresses.*
+| Capability | Description |
+|---|---|
+| 🎙️ Voice Interaction | Voice-based assistant experience |
+| 🤖 Multi-Agent AI | Six specialized AI roles |
+| 🧠 Intelligent Analysis | AI-assisted information processing |
+| ⚙️ Task Automation | Automation-oriented workflows |
+| 🌐 Web Interface | Dedicated web-based showcase |
+| 🔄 Task Orchestration | Coordinating specialized assistant roles |
+| 📱 Device Interaction | Mobile control concepts |
 
 ---
 
-## 💻 INSTALLATION & SETUP
+## 🎯 PROJECT OBJECTIVES
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Cyber-05/Cipher_Voice-Assistant.git
-```
-
-### 2. Navigate to the project
-
-```bash
-cd Cipher_Voice-Assistant
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Launch Cipher
-
-```bash
-python main.py
-```
+- Build an intelligent voice assistant ecosystem.
+- Integrate multiple specialized AI capabilities.
+- Simplify computer interaction through voice.
+- Explore AI-powered task orchestration.
+- Improve productivity through intelligent automation.
+- Create a unified and accessible assistant interface.
 
 ---
 
-## 🔮 PROJECT VISION
+## 🛠️ PROJECT DEVELOPMENT
 
-The long-term vision is to evolve Cipher into an intelligent desktop assistant capable of:
+**Project:** SPIDER
 
-- Understanding natural human conversations.
-- Executing computer operations through voice.
-- Remembering useful information across sessions.
-- Interacting with applications and browsers.
-- Using AI models for intelligent decision-making.
-- Understanding visual information through computer vision.
+**Duration:** January 2024 – 2025
 
-This is a continuous development project, and every feature is part of the journey towards building a capable AI assistant.
+**Category:** Artificial Intelligence / Voice Assistant / Automation
 
----
+**Primary Platform:** PC
 
-## 🤝 CONTRIBUTIONS
+**Project Showcase:** [SPIDER Web Interface](https://cyber-05.github.io/Spider-ai-Web-Interface/)
 
-Ideas, suggestions, bug reports, and contributions are welcome.
-
-If you're interested in Python, Artificial Intelligence, voice technology, or desktop automation, feel free to explore the project.
-
----
-
-## 📜 LICENSE
-
-This project is open source. Refer to the `LICENSE` file for licensing details.
+**Roles & Functional Areas:**
+- Web Architect
+- AGI Assistant
+- Power BI
+- UI/UX Designer
+- Mobile Controller
+- Teaching Assistant
 
 ---
 
-## ⭐ SUPPORT THE PROJECT
+## 🔮 VISION
 
-If you find **CIPHER** interesting, consider giving this repository a ⭐ on GitHub.
+SPIDER represents an exploration of multi-agent artificial intelligence, where different specialized capabilities work together to create a more intelligent and interactive digital assistant.
 
-Your support motivates further development!
+The vision is to move beyond traditional voice commands and develop an ecosystem capable of understanding user requirements, processing information, coordinating AI capabilities, and assisting with everyday digital tasks.
 
-\<p align="center">   \<img src="[https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&pause=1000&color=00F7FF&center=true&vCenter=true&width=500&lines=INITIALIZING+CIPHER...;THE+FUTURE+IS+VOICE+CONTROLLED.;STAY+CONNECTED](https://readme-typing-svg.demolab.com?font=Orbitron\&weight=700\&size=24\&pause=1000\&color=00F7FF\&center=true\&vCenter=true\&width=500\&lines=INITIALIZING+CIPHER...;THE+FUTURE+IS+VOICE+CONTROLLED.;STAY+CONNECTED)." alt="Cipher closing animation" /> \</p>
+---
 
-\<p align="center">   \<b>🕷️ CIPHER — THINK. LISTEN. EXECUTE.\</b> \</p>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=23&pause=1000&color=00F7FF&center=true&vCenter=true&width=600&lines=SPIDER+AI;INTELLIGENCE+CONNECTED.;THE+FUTURE+IS+MULTI-AGENT." />
+</p>
+
+<p align="center">
+  <b>🕷️ SPIDER — CONNECTING INTELLIGENCE, AUTOMATING POSSIBILITIES.</b>
+</p>
