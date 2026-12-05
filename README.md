@@ -1,4 +1,4 @@
-# 🕷️ SPIDER — INTELLIGENT AI VOICE ASSISTANT
+# 🕷️ SPIDER — INTELLIGENT AI DEAKTOP ASSISTANT
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=32&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=700&lines=MEET+SPIDER+AI;BEYOND+VOICE+ASSISTANCE;SIX+INTELLIGENT+AI+AGENTS;ONE+UNIFIED+INTELLIGENCE" />
