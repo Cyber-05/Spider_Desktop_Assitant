@@ -33,7 +33,7 @@ From intelligent assistance and information processing to interface design and d
 ## 🌐 LIVE PROJECT SHOWCASE
 
 <p align="center">
-  <a href="https://cyber-05.github.io/Spider-ai-Web-Interface/">
+  <a href="benevolent-parfait-c90457.netlify.app">
     <img src="https://img.shields.io/badge/EXPLORE-SPIDER%20WEB%20INTERFACE-00F7FF?style=for-the-badge&logo=googlechrome&logoColor=black" />
   </a>
 </p>
